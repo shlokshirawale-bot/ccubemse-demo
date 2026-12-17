@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --color-arctic-bg: #FCFDFE;
+  --color-arctic-mint: #E7F6F4;
+  --color-teal-brand: #009D91;
+  --color-turquoise-accent: #00C9B7;
+  --color-slate-ink: #152E38;
+  --color-red-brand: #E51B23;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html, body {
+    font-family: var(--font-sans);
+    background-color: #FCFDFE;
+    color: #152E38;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.035em;
+    color: #152E38;
+  }
+}
+
+.hairline-b {
+  border-bottom: 1px solid rgba(21, 46, 56, 0.1);
+}
+
+.hairline-t {
+  border-top: 1px solid rgba(21, 46, 56, 0.1);
+}
+
+.hairline-all {
+  border: 1px solid rgba(21, 46, 56, 0.1);
+}
+
+/* Masked text reveal utility */
+.mask-clip {
+  overflow: hidden;
+  display: block;
+}
+
+/* Electric turquoise animated optical fibre flow */
+@keyframes pulseDash {
+  0% {
+    stroke-dashoffset: 180;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.fibre-flow {
+  stroke-dasharray: 10 8;
+  animation: pulseDash 2s linear infinite;
+}
+
+@keyframes hotspotPing {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.hotspot-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hotspotPing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fibre-flow,
+  .hotspot-ring {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Apple/DJI-inspired frosted glass navigation */
+.nav-frosted {
+  background: rgba(252, 253, 254, 0.8);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border-bottom: 1px solid rgba(21, 46, 56, 0.08);
+  box-shadow: 0 12px 32px -14px rgba(21, 46, 56, 0.1);
+}
+
+/* Custom editorial range input */
+.editorial-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}

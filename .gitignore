@@ -1,0 +1,27 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vite/
+
+# Confidential documents & unused workspace frames
+*.docx
+*.doc
+*.pdf
+cctv-frames/
+
+# Credentials & environment secrets
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.p12
+credentials*.json
+service-account*.json
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
